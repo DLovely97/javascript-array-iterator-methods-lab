@@ -212,13 +212,16 @@ old or older.
 - Store the result (true or false) in the variable 'isAdultPresent'. 
 */
 
-let isAdultPresent = 
+let isAdultPresent = devs.some(function (dev) {
+    const currentYear = new Date().getFullYear();
+    return currentYear - dev.year >= 18;
+});
 
 // Complete the exercise in the space below:
 
 // Check your work:
 console.log('Exercise 6 my result: ', isAdultPresent);
-console.log('Exercise 6 correct result: ', true);
+
 
 
 
@@ -235,13 +238,15 @@ Use Array.prototype.every() to determine if every person in the devs array is
 - Store the result (true or false) in the variable 'isEveryone19OrOlder'.
 */
 
-let isEveryone19OrOlder = null;
+let isEveryone19OrOlder = devs.every( dev => {
+    const currentYear = new Date().getFullYear();
+    return currentYear - dev.year >= 19;
+});
 
 // Complete the exercise in the space below:
 
 // Check your work:
 console.log('Exercise 7 my result: ', isEveryone19OrOlder);
-console.log('Exercise 7 correct result: ', false);
 
 
 
@@ -254,13 +259,15 @@ a specific ID 823423 from an array of comment objects.
 - Assign the found comment object to the variable 'commentById'.
 */
 
-let commentById = {};
+let commentById = comments.find(comment => {
+    return comment.id === 823423;
+});
 
 // Complete the exercise in the space below:
 
 // Check your work:
 console.log('Exercise 8 my result: ', commentById);
-console.log('Exercise 8 correct result: ', { text: 'Super good', id: 823423 });
+
 
 
 
@@ -275,12 +282,14 @@ of comment objects.
 - Store the index in the variable 'idx'.
 */
 
-let idx = null;
+let idx = comments.findIndex(comment => {
+    return comment.id === 123523;
+});
 
 // Complete the exercise in the space below:
 
 // Check your work:
 console.log('Exercise 9 my result: ', idx);
-console.log('Exercise 9 correct result: ', 3);
+
 
 
